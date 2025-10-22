@@ -365,8 +365,6 @@ class RXV(object):
 
             supports = puts.findall('.//Direct')
             self._surround_programs_cache = list()
-            for s in supports:
-                self._surround_programs_cache.append(s.text)
         return self._surround_programs_cache
 
     @property
