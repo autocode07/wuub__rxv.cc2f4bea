@@ -102,7 +102,7 @@ CURSOR_TOP_MENU = "Top Menu"
 CURSOR_UP = "Up"
 
 
-class RXV(object):
+class RXV():
 
     def __init__(self, ctrl_url, model_name="Unknown",
                  serial_number=None, zone="Main_Zone",
