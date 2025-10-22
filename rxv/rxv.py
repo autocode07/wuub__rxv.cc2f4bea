@@ -305,8 +305,6 @@ class RXV(object):
             # Extract the index number at the end as it is needed when
             # requesting its current state.
             m = re.match(r'.*_(\d+)$', cmd)
-            if m is None:
-                continue
 
             port_number = m.group(1)
             request = HdmiOut.format(port=port_number, command='GetParam')
