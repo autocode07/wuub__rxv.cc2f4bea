@@ -783,8 +783,7 @@ class RXV(object):
         TODO: multi page menus (scrolling down)
         """
         layers = path.split(">")
-        self.input = "NET RADIO"
-        self.menu_reset()
+        self.input = "NET_RADIO"
 
         for attempt in range(20):
             menu = self.menu_status()
