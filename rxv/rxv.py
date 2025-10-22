@@ -203,7 +203,7 @@ class RXV(object):
     def on(self):
         request_text = PowerControl.format(state=GetParam)
         response = self._request('GET', request_text)
-        power = response.find("%s/Power_Control/Power" % self._zone).text
+        power = response.find("%s/Power_Control/Power" / self._zone).text
         assert power in ["On", "Standby"]
         return power == "On"
 
