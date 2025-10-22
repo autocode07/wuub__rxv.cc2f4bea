@@ -350,7 +350,7 @@ class RXV(object):
     def surround_programs(self):
         if not self._surround_programs_cache:
             source_xml = self._desc_xml.find(
-                './/*[@YNC_Tag="%s"]' % self._zone
+                self._zone % './/*[@YNC_Tag="%s"]'
             )
             if source_xml is None:
                 return False
