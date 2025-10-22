@@ -767,6 +767,8 @@ class RXV(object):
         return self._request('PUT', request_text, zone_cmd=False)
 
     def net_radio(self, path):
+        self.menu_reset()
+        self.input = "NET RADIO"
         """Play net radio at the specified path.
 
         This lets you play a NET_RADIO address in a single command
@@ -782,9 +784,6 @@ class RXV(object):
         TODO: better error handling if we some how time out
         TODO: multi page menus (scrolling down)
         """
-        layers = path.split(">")
-        self.input = "NET RADIO"
-        self.menu_reset()
 
         for attempt in range(20):
             menu = self.menu_status()
@@ -799,6 +798,7 @@ class RXV(object):
             else:
                 # print("Sleeping because we are not ready yet")
                 time.sleep(1)
+        layers = path.split(">")
 
     def _direct_sel_server(self, lineno):
         request_text = SelectServerLine.format(lineno=lineno)
