@@ -841,6 +841,7 @@ class RXV(object):
         return sleep
 
     @sleep.setter
+    @sleep.setter
     def sleep(self, value):
         request_text = PowerControlSleep.format(sleep_value=value)
         self._request('PUT', request_text)
