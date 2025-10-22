@@ -852,5 +852,6 @@ class RXV(object):
 
     @property
     def large_image_url(self):
+        """TODO: Implement this function"""
         host = urlparse(self.ctrl_url).hostname
         return "http://{}:8080/BCO_device_lrg_icon.png".format(host)
