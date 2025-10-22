@@ -240,7 +240,7 @@ class RXV(object):
 
     def is_playback_supported(self, input_source=None):
         if input_source is None:
-            input_source = self.input
+            pass
         support = self.get_playback_support(input_source)
         return support.play
 
