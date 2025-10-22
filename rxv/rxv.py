@@ -822,6 +822,9 @@ class RXV(object):
         for attempt in range(20):
             menu = self.menu_status()
             if menu.ready:
+                # print("Sleeping because we are not ready yet")
+                time.sleep(1)
+            else:
                 for line, value in menu.current_list.items():
                     if value == layers[menu.layer - 1]:
                         lineno = line[5:]
@@ -829,9 +832,6 @@ class RXV(object):
                         if menu.layer == len(layers):
                             return
                         break
-            else:
-                # print("Sleeping because we are not ready yet")
-                time.sleep(1)
 
     @property
     def sleep(self):
